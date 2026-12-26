@@ -1,0 +1,22 @@
+Comment,Designator,Footprint,Manufacturer part or type,Description,Qty,LCSC part (choose and check),Fitted by
+22uF,"C1,C2",C_1206_3216Metric,22uF X5R 10 V 1206,"Ceramic capacitor 22uF, X5R 10 V, 1206",2,,board maker or by hand
+100nF,"C3,C7,C8",C_0603_1608Metric,100nF X7R 16 V 0603,"Ceramic capacitor 100nF, X7R 16 V, 0603",3,,board maker or by hand
+1uF,C4,C_0603_1608Metric,1uF X7R 16 V 0603,"Ceramic capacitor 1uF, X7R 16 V, 0603",1,,board maker or by hand
+10nF,C5,C_0603_1608Metric,10nF X7R 25 V 0603,"Ceramic capacitor 10nF, X7R 25 V, 0603",1,,board maker or by hand
+10uF,C6,C_0805_2012Metric,10uF X5R 10 V 0805,"Ceramic capacitor 10uF, X5R 10 V, 0805",1,,board maker or by hand
+1N4148W,D1,D_SOD-123,1N4148W,"Diode, SOD-123, takes the coil's kick",1,,board maker or by hand
+green,D2,LED_0805_2012Metric,LED green 0805,"Light, for the first tests",1,,board maker or by hand
+BAT54S,D3,SOT-23,BAT54S,"Two Schottky diodes, protect the input",1,,board maker or by hand
+1A slow 250V,F1,Fuse_Littelfuse_395Series,"TE5 size, 1 A slow, 250 V AC","Fuse for the supply, soldered, 5.08 mm",1,,board maker or by hand
+"230 V, 10 A max",J1,TerminalBlock_MetzConnect_Type171_RT13703HBWC_1x03_P7.50mm_Horizontal,MX129V-7.50-3P or same size,"Screw terminal, 3 poles, 7.5 mm, 20 A or more, 2.5 mm2",1,,board maker or by hand
+SWITCH,J2,JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical,B2B-XH-A,"JST XH socket, 2 pins, upright",1,,by hand
+HF115F/005-1ZS3,K1,Relay_SPDT_Omron_G2RL-1-E,HF115F/005-1ZS3,"Relay, 5 V coil, 16 A 250 V AC, 29 x 12.7 x 15.7 mm",1,,by hand
+S8050,Q1,SOT-23,S8050,"NPN transistor, SOT-23, pins 1 B, 2 E, 3 C",1,,board maker or by hand
+1k,"R1,R6,R8,R13",R_0603_1608Metric,1k 1% 0603,"Resistor 1k, 0603",4,,board maker or by hand
+10k,"R2-R5,R9-R12",R_0603_1608Metric,10k 1% 0603,"Resistor 10k, 0603",8,,board maker or by hand
+47,R7,R_0603_1608Metric,47 1% 0603,"Resistor 47, 0603",1,,board maker or by hand
+7D471K,RV1,RV_Disc_D7mm_W3.8mm_P5mm,7D471K,"Varistor 300 V AC, 7 mm",1,,board maker or by hand
+ZMCT103C,T1,Transformer_Zeming_ZMCT103C,ZMCT103C,Current transformer 1000:1,1,,by hand
+ESP32-C3-WROOM-02-N4,U1,ESP32-C3-WROOM-02,ESP32-C3-WROOM-02-N4 (or -H4),"Wi-Fi module, soldered",1,,board maker or by hand
+HLK-PM01,U2,Converter_ACDC_Hi-Link_HLK-PMxx,HLK-PM01,"Isolated supply, 230 V AC to 5 V 0.6 A",1,,board maker or by hand
+AMS1117-3.3,U3,SOT-223-3_TabPin2,AMS1117-3.3,"3.3 V regulator, SOT-223",1,,board maker or by hand

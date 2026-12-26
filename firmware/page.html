@@ -24,6 +24,7 @@ li{display:flex;justify-content:space-between;align-items:center;gap:.5rem;paddi
 <div class="r"><select id="to" aria-label="On or off"><option value="1">On</option><option value="0">Off</option></select><select id="tk" aria-label="When"><option value="t">at</option><option value="sunset">at sunset</option><option value="sunrise">at sunrise</option></select><input id="tt" type="time" value="18:30" aria-label="Time"></div>
 <div class="r d" id="d"></div><div class="r"><button id="tg" class="go">Add timer</button></div></section>
 <section><h2>Always switch off after</h2><div class="r"><input id="an" type="number" min="0" max="1440" value="0" aria-label="Minutes, 0 is never"> min (0 = never) <button id="ag">Save</button></div></section>
+<p style="text-align:center"><a id="st" href="settings" hidden style="color:inherit">Settings</a></p>
 <script>
 var D=["MON","TUE","WED","THU","FRI","SAT","SUN"],on=false,said=0,$=function(i){return document.getElementById(i)};
 D.forEach(function(x){var l=document.createElement("label"),c=document.createElement("input");c.type="checkbox";c.value=x;c.checked=true;l.append(c,x[0]+x[1].toLowerCase());$("d").append(l)});
@@ -32,7 +33,7 @@ function say(t){$("m").textContent=t;said=Date.now()}
 function run(b,f){b.disabled=true;f().then(function(t){say(t||"")}).catch(function(e){say("That didn't work: "+e.message)}).then(function(){b.disabled=false;look()})}
 function look(){return Promise.all([rpc("Switch.GetStatus",{id:0}),fetch("state").then(function(r){return r.json()})]).then(function(a){var s=a[0],x=a[1];on=s.output;$("n").textContent=document.title=x.name;
 $("p").textContent=on?"On":"Off";$("p").className=on?"on":"";$("p").setAttribute("aria-pressed",on);
-var t=Math.round(s.apower)+" W, limit "+x.max_a+" A";if(s.temperature)t+=", "+Math.round(s.temperature.tC)+" \u00b0C inside";
+var t=(typeof s.apower=="number"?Math.round(s.apower)+" W, limit ":typeof s.current=="number"?s.current.toFixed(1)+" A, limit ":"Limit ")+x.max_a+" A";$("st").hidden=!x.settings;if(s.temperature)t+=", "+Math.round(s.temperature.tC)+" \u00b0C inside";
 if(s.timer_started_at){var e=new Date((s.timer_started_at+s.timer_duration)*1000);t+=". "+(on?"Off":"On")+" at "+e.toTimeString().slice(0,5)}
 $("i").textContent=t;if(x.note)$("m").textContent="It switched off: "+x.note;else if(Date.now()-said>6000)$("m").textContent=""}).catch(function(){$("m").textContent="No connection to the switch"})}
 function text(j){var f=j.timespec.split(" "),w=f[f.length-1],s=/^@(sunset|sunrise)/.exec(f[0]),d=w=="*"||w.split(",").length==7?"every day":w.split(",").map(function(x){return x[0]+x.slice(1).toLowerCase()}).join(" ");

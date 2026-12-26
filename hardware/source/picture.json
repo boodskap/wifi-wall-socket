@@ -4,7 +4,7 @@
  "looks": {
   "plug": "dark",
   "ring": "blue",
-  "relay": "#2f6fb0",
+  "relay": "pcb",
   "back": "teal",
   "socket": "white",
   "button": "white",
@@ -43,8 +43,8 @@
     "bought, one module"
    ],
    "relay": [
-    "Wi-Fi relay module",
-    "Shelly 1PM Gen3, 16 A"
+    "Wi-Fi relay board",
+    "ours, soldered ESP32-C3"
    ],
    "wall_box": [
     "Surface box",
@@ -132,7 +132,7 @@
     "round the socket"
    ],
    "relay": [
-    "Wi-Fi relay module",
+    "Wi-Fi relay board",
     "in the bought box"
    ],
    "socket": [

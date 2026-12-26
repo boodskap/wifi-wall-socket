@@ -1,0 +1,5 @@
+{
+ "case": "../wifi_wall_socket.step",
+ "z": 12.6,
+ "ignore": ["Wi-Fi relay board", "relay"]
+}

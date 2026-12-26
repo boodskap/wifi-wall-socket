@@ -7,9 +7,12 @@ part "Bought push switch" {
   bought
   designation "Bell push switch, 1 module, 230 V rated"
   sketch plan on xy { outline = rect(22.3 mm, 45 mm, corner: 1.2 mm) }
-  body = extrude(plan, 28 mm)
-  soft = fillet(edges(body.top, body.sides), 0.6 mm)
-  sketch rocker_plan on body.top { rocker = rect(18.5 mm, 41 mm, corner: 2 mm) }
+  front = extrude(plan, 28 mm)
+  // The back of a module is shorter than its face: 37 mm is a guess, measure yours
+  sketch back_plan on xy(19 mm) { ends = repeat(rect(24 mm, 5 mm), at: [[0, 21 mm], [0, -21 mm]]) }
+  ends = cut(back_plan, depth: 19 mm)
+  soft = fillet(edges(front.top, front.sides), 0.6 mm)
+  sketch rocker_plan on front.top { rocker = rect(18.5 mm, 41 mm, corner: 2 mm) }
   rocker = extrude(rocker_plan, 1.2 mm)
   rocker_soft = fillet(edges(rocker.end, rocker.sides), 0.8 mm)
   sketch dot_plan on rocker.end { dot = circle(d: 2.6 mm, center: [0, 15 mm]) }

@@ -1,14 +1,29 @@
 partdown 3
-part "Bought Wi-Fi relay module" {
-  // Size from the maker's data sheet as quoted by shops: 37 x 42 x 16 mm, 27 g
-  material "Polycarbonate" (density: 1200 kg/m3)
-  mass 27 g
-  color "#2f6fb0"
+part "Wi-Fi relay board" {
+  // Simplified from the circuit board files: 42.9 x 81.8 mm, tallest part 18.3 mm
+  material "FR4" (density: 1850 kg/m3)
+  mass 62 g
+  color "#1f5a45"
   bought
-  designation "Shelly 1PM Gen3, 16 A, measures power"
-  sketch plan on xy { outline = rect(37 mm, 42 mm, corner: 5 mm) }
-  body = extrude(plan, 16 mm)
-  soft = fillet(edges(body.top + body.bottom, body.sides), 1.2 mm)
-  terminals = hole(body.front, at: row(from: [-13 mm, 8 mm], to: [13 mm, 8 mm], count: 6), d: 3.4 mm, depth: 7 mm)
+  designation "Own circuit board with a soldered ESP32-C3, a 16 A relay and an isolated 5 V supply"
+  sketch plan on xy { outline = rect(42.9 mm, 81.8 mm, center: [34.05 mm, 0], corner: 1.2 mm) }
+  body = extrude(plan, 1.6 mm)
+sketch holes_plan on xy(1.6 mm) { holes = repeat(circle(d: 3.2 mm), at: [[16.2 mm, 37.2 mm], [16.2 mm, -37.6 mm], [37.5 mm, 14.4 mm]]) }
+  holes = cut(holes_plan, depth: 1.6 mm)
+  sketch supply_plan on xy(1.6 mm) { supply = rect(34.7 mm, 20.4 mm, center: [37.45 mm, -30.4 mm], corner: 1 mm) }
+  supply = extrude(supply_plan, 15 mm)
+  color supply "#22262b"
+  sketch relay_plan on xy(1.6 mm) { relay = rect(12.6 mm, 28.9 mm, center: [41.75 mm, -4.85 mm], corner: 0.6 mm) }
+  relay_box = extrude(relay_plan, 15.7 mm)
+  color relay_box "#2a2d33"
+  sketch ct_plan on xy(1.6 mm) { ct = rect(10.3 mm, 18.3 mm, center: [26 mm, 31 mm], corner: 1 mm) }
+  ct = extrude(ct_plan, 17 mm)
+  color ct "#2f6fb0"
+  sketch terminal_plan on xy(1.6 mm) { terminal = rect(10.8 mm, 22.6 mm, center: [49 mm, 29.25 mm]) }
+  terminal = extrude(terminal_plan, 18 mm)
+  color terminal "#3f8f5a"
+  sketch esp_plan on xy(1.6 mm) { esp = rect(20.1 mm, 18 mm, center: [22.05 mm, 3 mm]) }
+  esp = extrude(esp_plan, 3.2 mm)
+  color esp "#b9bdc2"
   frame home = place(origin: [0, 0, 0], z: [0, 0, 1])
 }

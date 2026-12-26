@@ -1,0 +1,4 @@
+(version 1)
+(rule "230 V to low voltage, through air" (condition "A.hasNetclass('Mains') && !B.hasNetclass('Mains') && !B.memberOfFootprint('H*')") (constraint clearance (min 5.5mm)))
+(rule "230 V to low voltage, along the surface" (condition "A.hasNetclass('Mains') && !B.hasNetclass('Mains') && !B.memberOfFootprint('H*')") (constraint creepage (min 6.4mm)))
+(rule "Between two 230 V wires" (condition "A.hasNetclass('Mains') && B.hasNetclass('Mains') && A.NetName != B.NetName") (constraint clearance (min 2.5mm)) (constraint creepage (min 2.5mm)))
