@@ -1,0 +1,75 @@
+partdown 3
+part "Skin" {
+  use plug = part("plug.part")
+  use box = part("wall_box.part")
+  material "PETG"
+  color "#f3f0e8"
+  made by print(walls: 6, infill: 100, layer: 0.16 mm)
+  or made by print(walls: 6, infill: 100), material "ABS"
+  or made by injection_mold, material "Polycarbonate" (density: 1200 kg/m3)
+  param wall = 2.6 mm in 2..4 mm "Wall"
+  param air = 3.4 mm in 2.6..6 mm "Air gap round the box"
+  let body_w = box.width + 2 * air + 2 * wall
+  let body_h = box.height + 2 * air + 2 * wall
+  // why: a larger radius would let the bevel cut into the blue ring at the corners
+  let body_r = 12 mm
+  let head_w = plug.width + 4.8 mm + 2 * wall
+  // why: a larger radius leaves the back plate too thin at the corners of the plug window
+  let head_r = 14 mm
+  let plug_y = box.height / 2 + 14 mm + plug.height / 2
+  let head_top = plug_y + plug.height / 2 + 2.4 mm + wall
+  param plate = 5.6 mm in 3..6 mm "Back plate thickness"
+  let deep = box.depth + plate
+  // why: here the posts grow out of the curved side walls, which carry the pull
+  let post_x = 30.2 mm
+  let post_y = box.height / 2 + 8 mm
+  // One flowing outline: a wide body for the box, a slim head for the plug
+  sketch plan on xy {
+    body = rect(body_w, body_h, corner: body_r)
+    head = rect(head_w, head_top, center: [0, head_top / 2], corner: head_r)
+    neck = rect(head_w + 28 mm, 14 mm, center: [0, body_h / 2 + 7 mm])
+    round_l = circle(r: 14 mm, center: [0 - head_w / 2 - 14 mm, body_h / 2 + 14 mm])
+    round_r = circle(r: 14 mm, center: [head_w / 2 + 14 mm, body_h / 2 + 14 mm])
+    outline = body + head + (neck - round_l - round_r)
+  }
+  block = extrude(plan, deep)
+  room = shell(open: block.bottom, wall: wall)
+  // why: a bevel and not a round edge, so that it prints face down without supports
+  bevel = chamfer(edges(block.top, block.sides), 2.4 mm)
+  soft = fillet(edges(bevel, block.sides), 4 mm)
+  // Window for the cover plate and the blue ring round it
+  sketch window_plan on block.top { window = rect(box.width + 3.6 mm, box.height + 3.6 mm, corner: 5.8 mm) }
+  window = cut(window_plan)
+  // Two bars that rest on the back of the plug and keep it in place
+  sketch bars_plan on xy(deep - wall) { bars = repeat(rect(34 mm, 4 mm, corner: 1.5 mm), at: [[0, plug_y - 15 mm], [0, plug_y + 15 mm]]) }
+  bars = extrude(bars_plan, deep - wall - plug.depth - 0.2 mm, down: true)
+  // Two posts for the screws from the back
+  sketch posts_plan on xy(deep - wall) { posts = repeat(circle(d: 11 mm), at: [[0 - post_x, post_y], [post_x, post_y]]) - circle(r: 14.8 mm, center: [0 - head_w / 2 - 14 mm, body_h / 2 + 14 mm]) - circle(r: 14.8 mm, center: [head_w / 2 + 14 mm, body_h / 2 + 14 mm]) }
+  posts = extrude(posts_plan, deep - wall - plate - 0.1 mm, down: true)
+  // Webs that tie the posts to each other and to the side walls. The middle one passes over the cable.
+  sketch web_mid_plan on xy(deep - wall) { web = rect(2 * post_x, 3 mm, center: [0, post_y]) }
+  web_mid = extrude(web_mid_plan, 14 mm, down: true)
+  sketch web_out_plan on xy(deep - wall) { webs = repeat(rect(8 mm, 10 mm), at: [[0 - post_x - 3 mm, post_y], [post_x + 3 mm, post_y]]) - circle(r: 14.8 mm, center: [0 - head_w / 2 - 14 mm, body_h / 2 + 14 mm]) - circle(r: 14.8 mm, center: [head_w / 2 + 14 mm, body_h / 2 + 14 mm]) }
+  web_out = extrude(web_out_plan, deep - wall - plate - 0.1 mm, down: true)
+  post_pilots = hole(posts.end, at: [[0 - post_x, 0 - post_y], [post_x, 0 - post_y]], d: 2.5 mm, depth: 12 mm)
+  // why: the box's top edge leans on these two blocks when someone pulls at the socket. Without them the neck bends too far.
+  sketch lean_plan on xy(deep - wall - 2.4 mm) { blocks = repeat(rect(9 mm, 7.6 mm, center: [0, box.height / 2 + 4 mm]), at: [[0 - post_x, 0], [post_x, 0]]) }
+  lean_blocks = extrude(lean_plan, 16 mm, down: true)
+  // Fins that the back plate's front rests on, so that plate and skin work as one stiff box
+  sketch fins_plan on xy(deep - wall - 6 mm) {
+    low = repeat(rect(3 mm, 4 mm), at: [[-46 mm, 0 - body_h / 2 + wall + 0.8 mm], [46 mm, 0 - body_h / 2 + wall + 0.8 mm]])
+    side = repeat(rect(4 mm, 3 mm), at: [[0 - body_w / 2 + wall + 0.8 mm, -30 mm], [body_w / 2 - wall - 0.8 mm, -30 mm], [0 - body_w / 2 + wall + 0.8 mm, 30 mm], [body_w / 2 - wall - 0.8 mm, 30 mm]])
+  }
+  fins = extrude(fins_plan, deep - wall - 6 mm - plate - 0.1 mm, down: true)
+  // Ledge along the lower edge that holds the back plate. Its 45 degree slope needs no support.
+  sketch ledge_side on yz { ledge = polygon([[0 - body_h / 2 + 1 mm, 0], [0 - body_h / 2 + wall + 2.4 mm, 0], [0 - body_h / 2 + wall, 2.4 mm], [0 - body_h / 2 + 1 mm, 2.4 mm]]) }
+  ledge = extrude(ledge_side, 70 mm, both: true)
+  // Fine slots below and above, so that air can rise past the box
+  sketch low_slots on xz(body_h / 2 + 1 mm) { slots = repeat(slot(from: [0, 12 mm], to: [0, 36 mm], width: 2 mm), at: row(from: [-32 mm, 0], to: [32 mm, 0], count: 9)) }
+  low_vents = cut(low_slots, depth: 6 mm)
+  sketch top_slots on xz(0 - head_top - 1 mm) { slots = repeat(slot(from: [0, 12 mm], to: [0, 34 mm], width: 2 mm), at: row(from: [-10 mm, 0], to: [10 mm, 0], count: 4)) }
+  top_vents = cut(top_slots, from: -8 mm, depth: 9 mm)
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame ring_seat = place(origin: [0, 0, deep], z: [0, 0, 1])
+  frame print_bed = place(block.top, at: [0, 0])
+}

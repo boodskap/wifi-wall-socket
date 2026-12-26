@@ -1,0 +1,160 @@
+{
+ "model": "model.json",
+ "out": "out",
+ "looks": {
+  "plug": "dark",
+  "ring": "blue",
+  "relay": "#2f6fb0",
+  "back": "teal",
+  "socket": "white",
+  "button": "white",
+  "wall_box": "#dfe3e6"
+ },
+ "exploded": {
+  "rows": [
+   "ring",
+   "skin",
+   [
+    "socket",
+    "button"
+   ],
+   "relay",
+   "wall_box",
+   [
+    "plug"
+   ],
+   "back"
+  ],
+  "labels": {
+   "ring": [
+    "Blue ring",
+    "printed, goes in from the front"
+   ],
+   "skin": [
+    "Skin",
+    "printed in one piece"
+   ],
+   "socket": [
+    "6/16 A socket",
+    "bought, shuttered"
+   ],
+   "button": [
+    "Push switch",
+    "bought, one module"
+   ],
+   "relay": [
+    "Wi-Fi relay module",
+    "Shelly 1PM Gen3, 16 A"
+   ],
+   "wall_box": [
+    "Surface box",
+    "bought, 3 modules"
+   ],
+   "plug": [
+    "16 A plug",
+    "bought, rewirable"
+   ],
+   "back": [
+    "Back plate",
+    "printed"
+   ]
+  },
+  "shift": {
+   "button": [
+    25,
+    0,
+    0
+   ],
+   "relay": [
+    -20,
+    0,
+    0
+   ]
+  }
+ },
+ "cutaway": {
+  "cut": [
+   "skin",
+   "ring",
+   "wall_box",
+   "back"
+  ],
+  "plane": {
+   "axis": "x",
+   "at": 20,
+   "remove": "+"
+  },
+  "turn": {
+   "x": 90
+  },
+  "view": [
+   0.95,
+   -1,
+   0.35
+  ],
+  "scene": [
+   {
+    "name": "wall",
+    "box": [
+     230,
+     280,
+     10
+    ],
+    "at": [
+     0,
+     30,
+     -15
+    ],
+    "look": "wall"
+   },
+   {
+    "name": "wall_plate",
+    "box": [
+     88,
+     88,
+     10
+    ],
+    "at": [
+     0,
+     88,
+     -5
+    ],
+    "look": "white"
+   }
+  ],
+  "labels": {
+   "skin": [
+    "Skin",
+    "printed, warm white"
+   ],
+   "ring": [
+    "Blue ring",
+    "round the socket"
+   ],
+   "relay": [
+    "Wi-Fi relay module",
+    "in the bought box"
+   ],
+   "socket": [
+    "6/16 A socket",
+    "for your appliance"
+   ],
+   "wall_box": [
+    "Surface box",
+    "holds every wire joint"
+   ],
+   "plug": [
+    "16 A plug",
+    "goes into the wall socket"
+   ],
+   "back": [
+    "Back plate",
+    "holds box and plug"
+   ],
+   "wall_plate": [
+    "Wall socket",
+    "the one you have"
+   ]
+  }
+ }
+}

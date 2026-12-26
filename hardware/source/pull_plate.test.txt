@@ -1,0 +1,76 @@
+{
+ "title": "Pull on the socket",
+ "format": "5.159",
+ "target": 2,
+ "maxDeflection": "3 mm",
+ "body": "back",
+ "inputs": [
+  "wall_box.width",
+  "skin.air",
+  "plug.height"
+ ],
+ "partMaterial": "PETG",
+ "madeFor": {
+  "loads": "source=d1l96c4u2166136261;axis=z;parts=0wlaq,1,0 2i01u,1,1 56l8h,1,0 67rur,1,1 s5nhg,1,1 xv9kv,1,0 yk7b0,1,0;2i01u:contact=-62.1,62.1,-59,59 -47.1,120.1,-44,44 -6,5.6,5.6,5.6;67rur:contact=-62.1,62.1,-62.1,62.1 -47.1,120.1,-47.1,120.1 -6,5.6,0,5.6;s5nhg:contact=-62.1,62.1,-28,28 -47.1,120.1,54,118 -6,5.6,-6,5.6;67rur:material=PETG;s5nhg:material=Polycarbonate;wall_box.width @ wall_box.width:mm1:118 @ wall_box.width=118;skin.air @ skin.air:mm1:3.4 @ skin.air=3.4;plug.height @ plug.height:mm1:60 @ plug.height=60;67rur:layout=22500,0,0,36.5,25.8,124.2,167.2,11.6;s5nhg:layout=4390,0,0,86,5.7,124.2,167.2,11.6;2i01u:layout=10400,0,0,0,28.6,124.2,167.2,11.6;#=xavmk9",
+  "touches": "0=1;0:67rur=1;0:s5nhg=1;1=1;1:67rur=1;2=1;2:67rur=1;3=0.65;3:67rur=0.65;4=0.65;4:67rur=0.65",
+  "strength": "formed=",
+  "answer": "source=d1l96c4u2166136261;axis=z;solid=4002985348;strength=4288558146;up=[0,0,1];asked=3805865542;seconds=8",
+  "edges": "1mi71b5=x -37~-26 -62.1~62.1 near min0:-31.9 max1:-30.1,y 47~57 -47.1~120.1 middle min0:50.3 max0:53.7|skin_screws hole [0,0,-1] from [-31.9,50.3,1.2] to [-28.5,53.7,5.6] 0t7z-m3x4-314-vbru-@s5d0|plate concave [0,0,1] from [-44.1,47.1,0] to [-30.1,61.1,5.6] 0t7z-m3x4-63-bkj6-@a3og;1igxg89=x 26~37 -62.1~62.1 near max0:31.9 min1:30.1,y 47~57 -47.1~120.1 middle min0:50.3 max0:53.7|skin_screws hole [0,0,-1] from [28.5,50.3,1.2] to [31.9,53.7,5.6] 0t7z-s0yb-314-tdab-@2u8b|plate concave [0,0,1] from [30.1,47.1,0] to [44.1,61.1,5.6] 0t7z-s0yb-63-h9ir-@t8hq"
+ },
+ "partBox": [
+  [-62.1,-47.1,-6],
+  [62.1,120.1,5.6]
+ ],
+ "partUp": [0,0,1],
+ "down": [0,-1,0],
+ "loadDuration": 0,
+ "temperature": "50 °C",
+ "clamps": [
+  {
+   "name": "Plug rim",
+   "faces": [
+    "rim flat [0,0.71,0.71] from [-18,57.7,0] to [18,59.3,1.6] 0t7z-lpm3-141-@l7vc"
+   ]
+  },
+  {
+   "name": "Post foot 1",
+   "faces": [
+    "plate flat [0,0,1] from [-62.1,-47.1,5.6] to [62.1,120.1,5.6] 0t7z-lpm3-61-@69vo"
+   ],
+   "between": {
+    "x": ["-37 mm","-26 mm"],
+    "y": ["47 mm","57 mm"]
+   }
+  },
+  {
+   "name": "Post foot 2",
+   "faces": [
+    "plate flat [0,0,1] from [-62.1,-47.1,5.6] to [62.1,120.1,5.6] 0t7z-lpm3-61-@69vo"
+   ],
+   "between": {
+    "x": ["26 mm","37 mm"],
+    "y": ["47 mm","57 mm"]
+   }
+  }
+ ],
+ "forces": [
+  {
+   "name": "Upper box screws",
+   "faces": [
+    "box_screws hole [0,0,-1] from [-43.45,31.55,-4.4] to [-40.55,34.45,5.6] 0t7z-bkrc-314-76iz-twkz-@0uhk",
+    "box_screws hole [0,0,-1] from [40.55,31.55,-4.4] to [43.45,34.45,5.6] 0t7z-seke-314-g72m-k9ao-@f5ov"
+   ],
+   "force": [0,"-72 N","128 N"],
+   "supports": false
+  },
+  {
+   "name": "Lower box screws",
+   "faces": [
+    "box_screws hole [0,0,-1] from [-43.45,-34.45,-4.4] to [-40.55,-31.55,5.6] 0t7z-lbb2-314-k9ao-g72m-@4d2u",
+    "box_screws hole [0,0,-1] from [40.55,-34.45,-4.4] to [43.45,-31.55,5.6] 0t7z-em1k-314-twkz-76iz-@6ox9"
+   ],
+   "force": [0,"-71 N","-28 N"],
+   "supports": false
+  }
+ ]
+}

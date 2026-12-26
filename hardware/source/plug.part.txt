@@ -1,0 +1,26 @@
+partdown 3
+part "Bought plug" {
+  // rough: made from shop listings of a 16 A rewirable plug top. Measure yours and set these sizes.
+  param width = 56 mm in 48..60 mm "Plug body width"
+  param height = 60 mm in 50..64 mm "Plug body height"
+  param depth = 40 mm in 32..42 mm "Plug body depth"
+  param edge = 1.6 mm in 1..3 mm "Bevel round the pin face"
+  material "Polycarbonate" (density: 1200 kg/m3)
+  mass 60 g
+  color "#3a3d42"
+  bought
+  designation "16 A 3-pin rewirable plug top, IS 1293, bottom cable entry"
+  sketch plan on xy { outline = rect(width, height, corner: 10 mm) }
+  body = extrude(plan, depth)
+  front_bevel = chamfer(edges(body.bottom, body.sides), edge)
+  back_round = fillet(edges(body.top, body.sides), 4 mm)
+  sketch neck_plan on xz(height / 2 - 6 mm) { neck = circle(d: 15 mm, center: [0, 21 mm]) }
+  neck = extrude(neck_plan, 10 mm)
+  sketch power_plan on body.bottom { pair = repeat(circle(d: 7.06 mm), at: [[-12.7 mm, 9.5 mm], [12.7 mm, 9.5 mm]]) }
+  power_pins = extrude(power_plan, 20.6 mm)
+  sketch earth_plan on body.bottom { one = circle(d: 8.7 mm, center: [0, -19.1 mm]) }
+  earth_pin = extrude(earth_plan, 28.6 mm)
+  color power_pins.sides + power_pins.end "#c9a55a"
+  color earth_pin.sides + earth_pin.end "#c9a55a"
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

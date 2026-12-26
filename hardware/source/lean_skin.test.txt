@@ -1,0 +1,62 @@
+{
+ "title": "Yank on the skin",
+ "format": "5.159",
+ "target": 2,
+ "maxDeflection": "3 mm",
+ "body": "skin",
+ "inputs": [
+  "wall_box.width",
+  "plug.height",
+  "plug.depth"
+ ],
+ "partMaterial": "PETG",
+ "madeFor": {
+  "loads": "source=d1l96c4u2166136261;axis=z;parts=0wlaq,1,1 2i01u,1,1 56l8h,1,1 jipy9,1,1 s5nhg,1,1 xv9kv,1,1 yk7b0,1,1;0wlaq:contact=-65,65,-60.6,60.6 -50,123,-45.6,45.6 0,51.6,47.6,51.6;2i01u:contact=-65,65,-59,59 -50,123,-44,44 0,51.6,5.6,51.6;56l8h:contact=-65,65,37,53 -50,123,-21,21 0,51.6,9.1,46.1;jipy9:contact=-65,65,-62.1,62.1 -50,123,-47.1,120.1 0,51.6,0,5.6;s5nhg:contact=-65,65,-28,28 -50,123,54,118 0,51.6,0,40;xv9kv:contact=-65,65,-33.8,11.3 -50,123,-22.5,22.5 0,51.6,10.1,51.6;yk7b0:contact=-65,65,11.4,33.6 -50,123,-22.5,22.5 0,51.6,25.1,51.6;jipy9:material=PETG;wall_box.width @ wall_box.width:mm1:118 @ wall_box.width=118;plug.height @ plug.height:mm1:60 @ plug.height=60;plug.depth @ plug.depth:mm1:40 @ plug.depth=40;s5nhg:layout=4390,0,0,86,5.7,130,173,51.6;2i01u:layout=10400,0,0,0,28.6,130,173,51.6;#=1jjjaam",
+  "touches": "0=0;1=0;2=0;3=1;3:2i01u=1",
+  "strength": "formed=",
+  "answer": "source=d1l96c4u2166136261;axis=z;solid=1435341577;strength=1870163116;up=[0,0,1];asked=4177877484;seconds=33",
+  "edges": "1whoh36=x 0~0 -65~65 middle min0:19 max1:-19,y 121.7~121.7 -50~123 middle max:123 min2:120.4,z 0~0 0~0 near min:0 min:0|block convex [0,0,1] from [19,109,0] to [33,123,47.54] 0t7z-kach-157-xuqw-8421-@stwl|block convex [0,0,1] from [-33,109,0] to [-19,123,47.54] 0t7z-5rdq-157-u3rj-qvlu-@qwh2|room flat [0,-1,0] from [-19,120.4,0] to [19,120.4,49] 0t7z-eww0-90-bq31-sx52-@6fjr"
+ },
+ "partBox": [
+  [-65,-50,0],
+  [65,123,51.6]
+ ],
+ "partUp": [0,0,1],
+ "down": [0,-1,0],
+ "loadDuration": 0,
+ "temperature": "50 °C",
+ "clamps": [
+  {
+   "name": "Post 1",
+   "faces": [
+    "post_pilots hole [0,0,1] from [-31.45,50.75,5.7] to [-28.95,53.25,17.7] 0t7z-m3x4-314-vbru-@5jsr"
+   ]
+  },
+  {
+   "name": "Post 2",
+   "faces": [
+    "post_pilots hole [0,0,1] from [28.95,50.75,5.7] to [31.45,53.25,17.7] 0t7z-s0yb-314-tdab-@gspg"
+   ]
+  }
+ ],
+ "forces": [
+  {
+   "name": "Wall at the top",
+   "faces": [
+    "ledge flat [0,0,-1] from [-65,-50,0] to [65,123,0] 0t7z-lpm3-7-@lbxk"
+   ],
+   "spot": [0,"121.7 mm",0],
+   "force": [0,0,"85 N"],
+   "supports": false
+  },
+  {
+   "name": "Box leans on it",
+   "faces": [
+    "lean_blocks flat [0,-1,0] from [-34.7,44.2,30.6] to [-25.7,44.2,46.6] 0t7z-m3x4-100-sr4l-@vopd",
+    "lean_blocks flat [0,-1,0] from [25.7,44.2,30.6] to [34.7,44.2,46.6] 0t7z-s0yb-100-j6sg-@l298"
+   ],
+   "force": [0,"143 N",0],
+   "supports": false
+  }
+ ]
+}

@@ -1,0 +1,23 @@
+partdown 3
+assembly "Wi-Fi wall socket switch" {
+  use back = part("back.part")
+  use skin = part("skin.part")
+  use ring = part("ring.part")
+  use plug = part("plug.part")
+  use wall_box = part("wall_box.part")
+  use socket = part("socket.part")
+  use button = part("button.part")
+  use relay = part("relay.part")
+  joint skin_on = fixed(back.home, skin.home, same_way: true)
+  joint ring_in = fixed(skin.ring_seat, ring.home, same_way: true)
+  joint plug_in = fixed(back.plug_seat, plug.home, same_way: true)
+  joint box_on = fixed(back.box_seat, wall_box.home, same_way: true)
+  // Socket on the left, push switch on the right, as seen from the front
+  frame socket_at = place(origin: [-11.25 mm, 0, skin.plate + 4.5 mm], z: [0, 0, 1])
+  joint socket_in = fixed(socket_at, socket.home, same_way: true)
+  frame button_at = place(origin: [22.5 mm, 0, skin.plate + 19.5 mm], z: [0, 0, 1])
+  joint button_in = fixed(button_at, button.home, same_way: true)
+  // The module stands on its edge in the free end of the box
+  frame relay_at = place(origin: [37 mm, 0, skin.plate + 22 mm], z: [1, 0, 0], x: [0, 0, -1])
+  joint relay_in = fixed(relay_at, relay.home, same_way: true)
+}

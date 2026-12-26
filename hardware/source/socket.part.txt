@@ -1,0 +1,21 @@
+partdown 3
+part "Bought 6/16 A socket" {
+  // rough: face and depth from a maker's listing, 45 x 45 x 43 mm. The openings are drawn for looks only.
+  material "Polycarbonate" (density: 1200 kg/m3)
+  mass 45 g
+  color "#ffffff"
+  bought
+  designation "6/16 A combined shuttered socket, 2 modules, IS 1293"
+  sketch plan on xy { outline = rect(45 mm, 45 mm, corner: 1.2 mm) }
+  body = extrude(plan, 43 mm)
+  soft = fillet(edges(body.top, body.sides), 0.6 mm)
+  sketch pins on body.top {
+    big = repeat(circle(d: 8 mm), at: [[-12.7 mm, -9.5 mm], [12.7 mm, -9.5 mm]])
+    small = repeat(circle(d: 6 mm), at: [[-9.5 mm, -7 mm], [9.5 mm, -7 mm]])
+    earth = circle(d: 9.6 mm, center: [0, 14 mm])
+    all = big + small + earth
+  }
+  openings = cut(pins, depth: 6 mm)
+  color openings "#4a4d52"
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

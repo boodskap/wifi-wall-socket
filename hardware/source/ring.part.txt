@@ -1,0 +1,13 @@
+partdown 3
+part "Blue ring" {
+  use box = part("wall_box.part")
+  material "PETG"
+  color "#2f6fe4"
+  made by print(walls: 3, infill: 100, layer: 0.16 mm)
+  or made by print(walls: 3, infill: 100), material "ABS"
+  // Goes in from the front, round the cover plate, with four small drops of glue
+  sketch lip_plan on xy(-4 mm) { lip = rect(box.width + 3.2 mm, box.height + 3.2 mm, corner: 5.6 mm) - rect(box.width + 0.6 mm, box.height + 0.6 mm, corner: 4.3 mm) }
+  lip = extrude(lip_plan, 4 mm)
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame print_bed = place(lip.top, at: [box.width / 2 + 1 mm, 0])
+}

@@ -1,0 +1,19 @@
+partdown 3
+part "Bought push switch" {
+  // rough: face of one 22.5 x 45 mm module
+  material "Polycarbonate" (density: 1200 kg/m3)
+  mass 18 g
+  color "#ffffff"
+  bought
+  designation "Bell push switch, 1 module, 230 V rated"
+  sketch plan on xy { outline = rect(22.3 mm, 45 mm, corner: 1.2 mm) }
+  body = extrude(plan, 28 mm)
+  soft = fillet(edges(body.top, body.sides), 0.6 mm)
+  sketch rocker_plan on body.top { rocker = rect(18.5 mm, 41 mm, corner: 2 mm) }
+  rocker = extrude(rocker_plan, 1.2 mm)
+  rocker_soft = fillet(edges(rocker.end, rocker.sides), 0.8 mm)
+  sketch dot_plan on rocker.end { dot = circle(d: 2.6 mm, center: [0, 15 mm]) }
+  dot = cut(dot_plan, depth: 0.3 mm)
+  color dot "#2f6fe4"
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

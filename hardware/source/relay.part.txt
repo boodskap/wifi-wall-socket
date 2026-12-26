@@ -1,0 +1,14 @@
+partdown 3
+part "Bought Wi-Fi relay module" {
+  // Size from the maker's data sheet as quoted by shops: 37 x 42 x 16 mm, 27 g
+  material "Polycarbonate" (density: 1200 kg/m3)
+  mass 27 g
+  color "#2f6fb0"
+  bought
+  designation "Shelly 1PM Gen3, 16 A, measures power"
+  sketch plan on xy { outline = rect(37 mm, 42 mm, corner: 5 mm) }
+  body = extrude(plan, 16 mm)
+  soft = fillet(edges(body.top + body.bottom, body.sides), 1.2 mm)
+  terminals = hole(body.front, at: row(from: [-13 mm, 8 mm], to: [13 mm, 8 mm], count: 6), d: 3.4 mm, depth: 7 mm)
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1])
+}
